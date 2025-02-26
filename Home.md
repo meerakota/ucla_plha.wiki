@@ -8,8 +8,64 @@ The ucla_plha Python package performs probabilistic liquefaction hazard analysis
 
 The ucla_plha code performs PLHA inside the hazard integral, which distinguishes it from other codes that decouple the PSHA from the PLHA. Performing PLHA inside the hazard integral means that a probabilistic liquefaction hazard analysis is performed for every event and every ground motion model used to develop the PSHA. This can involve millions of calculations, which are then synthesized to compute the annual rate of liquefaction. Other approaches (e.g., Kramer and Mayfield 2007) first perform a PSHA, use disaggregation results to identify a set of weighted magnitudes to use in the liquefaction hazard, and subsequently convolve the PSHA hazard curve with the liquefaction hazard. There are pros and cons of both approaches. The benefits of performing PLHA inside the hazard integral are (1) it is computationally efficient when ground motion demand and liquefaction capacity are represented by probability density functions of the same functional form (i.e., log-normal) because convolution can be performed quickly in closed-form, (2) it inherently accounts for the influence of magnitude on liquefaction because liquefaction assessment is performed for every event, and (3) disaggregation can be performed on the liquefaction hazard analysis. The cons are (1) computer code must be developed to integrate PSHA with PLHA (which is the purpose of the ucla_plha package), and (2) convolution becomes computationally expensive when ground motion demand and liquefaction capacity for a given event have different distribution functions. A benefit of decoupling PSHA and PLHA is that the PSHA can be performed using any available seismic hazard code, as long as a disaggregation is provided. The downside is that users must interpret disaggregation data at multiple return periods to identify a weighted set of magnitudes for performing liquefaction hazard analysis. This step is time consuming, involves judgment, and is a numerical approximation that asymptotically approaches the exact solution as the number of considered magnitudes approaches the number of distinct events considered in the PSHA.  
 
-The ucla_plha Python code that contains the following functions:
- 
+## Organizational Structure  
+
+The ucla_plha code is organized as follows:
+
+ucla_plha  
+  /geometry  
+    __init__.py  
+    geometry.py  
+  /ground_motion_models  
+    __init__.py
+    ask14.py
+    bssa14.py
+    cb14.py
+    cy14.py
+  /liquefaction_models
+    __init__.py
+    cetin_et_al_2018.py
+    idriss_boulanger_2012.py
+    ngl_smt_2024.py
+  /source_models
+    /fault_source_models
+      /ucerf3_fm31
+        fault_id.npy
+        ruptures.pkl
+        ruptures_segments.pkl
+        tri_rjb.npy
+        tri_rrup.npy
+      /ucerf3_fm32
+        fault_id.npy
+        ruptures.pkl
+        ruptures_segments.pkl
+        tri_rjb.npy
+        tri_rrup.npy
+    /point_source_models
+      /ucerf3_fm31_grid_sub_seis
+        node_index.npy
+        points.npy
+        ruptures.pkl
+      /ucerf3_fm31_grid_unassociated
+        node_index.npy
+        points.npy
+        ruptures.pkl
+      /ucerf3_fm32_grid_sub_seis
+        node_index.npy
+        points.npy
+        ruptures.pkl
+      /ucerf3_fm32_grid_unassociated
+        node_index.npy
+        points.npy
+        ruptures.pkl
+  __init__.py
+  config.json
+  plha.py
+
+
+## Functions 
+
+Functions available in the ucla_plha package are divided into subpackages
 | function | description |
 | -------- | ----------- |
 | [```function1(**kwargs)```](#function1kwargs) | Compute some cool stuff  |
