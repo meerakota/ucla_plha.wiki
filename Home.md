@@ -12,55 +12,55 @@ The ucla_plha code performs PLHA inside the hazard integral, which distinguishes
 
 The ucla_plha code is organized as follows:
 
-ucla_plha  
-  /geometry  
-    __init__.py  
-    geometry.py  
-  /ground_motion_models  
-    __init__.py
-    ask14.py
-    bssa14.py
-    cb14.py
-    cy14.py
-  /liquefaction_models
-    __init__.py
-    cetin_et_al_2018.py
-    idriss_boulanger_2012.py
-    ngl_smt_2024.py
-  /source_models
-    /fault_source_models
-      /ucerf3_fm31
-        fault_id.npy
-        ruptures.pkl
-        ruptures_segments.pkl
-        tri_rjb.npy
-        tri_rrup.npy
-      /ucerf3_fm32
-        fault_id.npy
-        ruptures.pkl
-        ruptures_segments.pkl
-        tri_rjb.npy
-        tri_rrup.npy
-    /point_source_models
-      /ucerf3_fm31_grid_sub_seis
-        node_index.npy
-        points.npy
-        ruptures.pkl
-      /ucerf3_fm31_grid_unassociated
-        node_index.npy
-        points.npy
-        ruptures.pkl
-      /ucerf3_fm32_grid_sub_seis
-        node_index.npy
-        points.npy
-        ruptures.pkl
-      /ucerf3_fm32_grid_unassociated
-        node_index.npy
-        points.npy
-        ruptures.pkl
-  __init__.py
-  config.json
-  plha.py
+* ucla_plha
+  * /geometry
+    * \_\_init__.py
+    * geometry.py
+  * /ground_motion_models
+    * \_\_init__.py
+    * ask14.py
+    * bssa14.py
+    * cb14.py
+    * cy14.py
+  * /liquefaction_models
+    * \_\_init__.py
+    * cetin_et_al_2018.py
+    * idriss_boulanger_2012.py
+    * ngl_smt_2024.py
+  * /source_models
+    * /fault_source_models
+      * /ucerf3_fm31
+        * fault_id.npy
+        * ruptures.pkl
+        * ruptures_segments.pkl
+        * tri_rjb.npy
+        * tri_rrup.npy
+      * /ucerf3_fm32
+        * fault_id.npy
+        * ruptures.pkl
+        * ruptures_segments.pkl
+        * tri_rjb.npy
+        * tri_rrup.npy
+    * /point_source_models
+      * /ucerf3_fm31_grid_sub_seis
+        * node_index.npy
+        * points.npy
+        * ruptures.pkl
+      * /ucerf3_fm31_grid_unassociated
+        * node_index.npy
+        * points.npy
+        * ruptures.pkl
+      * /ucerf3_fm32_grid_sub_seis
+        * node_index.npy
+        * points.npy
+        * ruptures.pkl
+      * /ucerf3_fm32_grid_unassociated
+        * node_index.npy
+        * points.npy
+        * ruptures.pkl
+  * \_\_init__.py
+  * config.json
+  * plha.py
 
 
 ## Functions 
@@ -68,21 +68,35 @@ ucla_plha
 Functions available in the ucla_plha package are divided into subpackages
 | function | description |
 | -------- | ----------- |
-| [```function1(**kwargs)```](#function1kwargs) | Compute some cool stuff  |
-| [```function2(*args)```](#function2args) | More cool stuff |
-| [```function3(*args)```](#function3args) | Even more |
+| [```decompress_ucerf3_source_data(**kwargs)```](#function1kwargs) | Parse and compress UCERF3 source code   |
+| [```get_source_data(*source_type, source_model, p_xyz, dist_cutoff, gmms)```](#function2args) | Read files required for Ground Motion Models including distances |
+| [```get_ground_motion_data(gmm, vs30, fault_type, rjb, rrup, rx, rx1, ry0, m, ztor, zbor, dip, z1p0, z2p5, measured_vs30)```](#function3args) | Function to run the 4 VS30 dependent ground motion models|
+| [```get_liquefaction_cdfs(m, mu_ln_pga, sigma_ln_pga, fsl, liquefaction_model, config)```](#function3args) | Running probabilistic liquefaction triggering models |
+| [```get_disagg(hazards, m, r, eps, m_bin_edges, r_bin_edges, eps_bin_edges)```](#function3args) | Running seismic and liquefaction disaggregation |
+| [```get_hazard(config_file)```](#function3args) | Run hazard calculation using ground motion and probabilistic triggering model outputs |
 
-## function1(**kwargs)  
+## decompress_ucerf3_source_data(**kwargs) 
 
 Here is a description of function 1  
 
-## function2(*args)  
+## get_source_data(*source_type, source_model, p_xyz, dist_cutoff, gmms) 
 
 Description of function 2  
 
-## function3(*args)  
+## get_ground_motion_data(gmm, vs30, fault_type, rjb, rrup, rx, rx1, ry0, m, ztor, zbor, dip, z1p0, z2p5, measured_vs30)
 
 Description of function 3  
+
+## get_liquefaction_cdfs(m, mu_ln_pga, sigma_ln_pga, fsl, liquefaction_model, config)
+
+Description of function 4
+
+## get_disagg(hazards, m, r, eps, m_bin_edges, r_bin_edges, eps_bin_edges)
+
+Description of function 5
+
+## get_hazard(config_file)
+Description of function 5
 
 # References
 
