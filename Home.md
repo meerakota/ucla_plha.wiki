@@ -77,11 +77,11 @@ Functions available in the ucla_plha package are divided into subpackages
 
 ## decompress_ucerf3_source_data(**kwargs) 
 
-Here is a description of function 1  
+Due to the size of the UCERF3 files, the files need to be compressed. This function opens up the ".pkl" UCEF3 files for both branches, which have been compressed using the Gzip file format. 
 
 ## get_source_data(*source_type, source_model, p_xyz, dist_cutoff, gmms) 
 
-Description of function 2  
+This function takes inputs of the type of source data (fault or point source), the source model (branch dependent), the site of interest, distance cutoff (e.g. 200 km), and the ground motion models of interest. 
 
 ## get_ground_motion_data(gmm, vs30, fault_type, rjb, rrup, rx, rx1, ry0, m, ztor, zbor, dip, z1p0, z2p5, measured_vs30)
 
