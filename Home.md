@@ -81,7 +81,8 @@ Due to the size of the UCERF3 files, the files need to be compressed. This funct
 
 ## get_source_data(*source_type, source_model, p_xyz, dist_cutoff, gmms) 
 
-This function takes inputs of the type of source data (fault or point source), the source model (branch dependent), the site of interest, distance cutoff (e.g. 200 km), and the ground motion models of interest. 
+This function takes inputs of the type of source data (fault or point source), the source model (branch dependent), the site of interest, distance cutoff (e.g. 200 km), and the ground motion models of interest. For fault and point source data it returns filtered values (given distance cutoff) for magnitude, fault type (dependent on rake),rate, rjb (Joyner-Boore distance in km), rrup (rupture distance in km), rx (the horizontal distance from the top edge of the rupture in km), rx1 (in km), ry0 (in km), dip (perpendicular to strike, in radians), ztor (depth to top of rupture in km), zbor (depth to bottom of rupture in km)
+
 
 ## get_ground_motion_data(gmm, vs30, fault_type, rjb, rrup, rx, rx1, ry0, m, ztor, zbor, dip, z1p0, z2p5, measured_vs30)
 
@@ -93,7 +94,7 @@ Description of function 4
 
 ## get_disagg(hazards, m, r, eps, m_bin_edges, r_bin_edges, eps_bin_edges)
 
-Description of function 5
+This function calculates the seismic and liquefaction hazard disaggregation  (analyze how different earthquake scenarios (magnitude, distance, etc.) contribute to the overall seismic and liquefaction hazard at a specific location). It takes Numpy arrays of hazard values(size of number of IM values x number of events), magnitude values, distance "r" values, epsilon values, and lastly magnitude, distance, and epsilon bin edges. It returns disaggregation values for the desired bins.
 
 ## get_hazard(config_file)
 Description of function 5
