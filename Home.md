@@ -1,4 +1,4 @@
-# ucla_plha
+# ucla_plha: A Probabilistic Liquefaction Hazard Assessment Python Package
 
 **Meera L. Kota <meerakota@g.ucla.edu> and Scott J. Brandenberg <sjbrandenberg@g.ucla.edu>**  
 
